@@ -1,0 +1,13 @@
+D:\calculadora-rtc-vbnet\bin\Debug\calculadora-rtc-vbnet.dll
+D:\calculadora-rtc-vbnet\bin\Debug\calculadora-rtc-vbnet.pdb
+D:\calculadora-rtc-vbnet\bin\Debug\calculadora-rtc-vbnet.xml
+D:\calculadora-rtc-vbnet\bin\Debug\Newtonsoft.Json.dll
+D:\calculadora-rtc-vbnet\bin\Debug\Newtonsoft.Json.xml
+D:\calculadora-rtc-vbnet\obj\Debug\calculadora-rtc-vbnet.vbproj.AssemblyReference.cache
+D:\calculadora-rtc-vbnet\obj\Debug\calculadora_rtc_vbnet.Resources.resources
+D:\calculadora-rtc-vbnet\obj\Debug\calculadora-rtc-vbnet.vbproj.GenerateResource.cache
+D:\calculadora-rtc-vbnet\obj\Debug\calculadora-rtc-vbnet.vbproj.CoreCompileInputs.cache
+D:\calculadora-rtc-vbnet\obj\Debug\calculad.A0DA5DCC.Up2Date
+D:\calculadora-rtc-vbnet\obj\Debug\calculadora-rtc-vbnet.dll
+D:\calculadora-rtc-vbnet\obj\Debug\calculadora-rtc-vbnet.xml
+D:\calculadora-rtc-vbnet\obj\Debug\calculadora-rtc-vbnet.pdb

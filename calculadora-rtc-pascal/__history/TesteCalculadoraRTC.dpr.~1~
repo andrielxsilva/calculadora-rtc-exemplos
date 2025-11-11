@@ -1,0 +1,415 @@
+program TesteCalculadoraRTC;
+
+{$APPTYPE CONSOLE}
+{$R *.res}
+
+uses
+  System.SysUtils,
+  NsCalculadoraRTC; // Sua unit da calculadora
+
+// --- Declaração das Procedures de Teste ---
+procedure TesteAliquotaMunicipio(ns: TNsCalculadoraRTC);
+procedure TesteAliquotaUf(ns: TNsCalculadoraRTC);
+procedure TesteAliquotaUniao(ns: TNsCalculadoraRTC);
+procedure TesteCbsIbs(ns: TNsCalculadoraRTC);
+procedure TesteCbsIbsMercadorias(ns: TNsCalculadoraRTC);
+procedure TesteClassificacoesTributarias(ns: TNsCalculadoraRTC);
+procedure TesteCsCbsIbs(ns: TNsCalculadoraRTC);
+procedure TesteCsImpostoSeletivo(ns: TNsCalculadoraRTC);
+procedure TesteFundamentosLegais(ns: TNsCalculadoraRTC);
+procedure TesteGerarXml(ns: TNsCalculadoraRTC);
+procedure TesteImpostoSeletivo(ns: TNsCalculadoraRTC);
+procedure TesteIsMercadorias(ns: TNsCalculadoraRTC);
+procedure TesteMunicipios(ns: TNsCalculadoraRTC);
+procedure TesteNbs(ns: TNsCalculadoraRTC);
+procedure TesteNcm(ns: TNsCalculadoraRTC);
+procedure TestePedagio(ns: TNsCalculadoraRTC);
+procedure TesteRegimeGeral(ns: TNsCalculadoraRTC);
+procedure TesteUfs(ns: TNsCalculadoraRTC);
+procedure TesteVersao(ns: TNsCalculadoraRTC);
+procedure TesteValidarXml(ns: TNsCalculadoraRTC);
+
+// --- Implementação dos Testes ---
+
+procedure TesteAliquotaMunicipio(ns: TNsCalculadoraRTC);
+var
+  LResultado: string;
+begin
+  WriteLn('--- [ TesteAliquotaMunicipio ] ---');
+  LResultado := ns.AliquotaMunicipio('4314902', '2027-01-01');
+  WriteLn(LResultado);
+end;
+
+procedure TesteAliquotaUf(ns: TNsCalculadoraRTC);
+var
+  LResultado: string;
+begin
+  WriteLn('--- [ TesteAliquotaUf ] ---');
+  LResultado := ns.AliquotaUf('43', '2027-01-01');
+  WriteLn(LResultado);
+end;
+
+procedure TesteAliquotaUniao(ns: TNsCalculadoraRTC);
+var
+  LResultado: string;
+begin
+  WriteLn('--- [ TesteAliquotaUniao ] ---');
+  LResultado := ns.AliquotaUniao('2027-01-01');
+  WriteLn(LResultado);
+end;
+
+procedure TesteCbsIbs(ns: TNsCalculadoraRTC);
+var
+  LResultado: string;
+begin
+  WriteLn('--- [ TesteCbsIbs ] ---');
+  LResultado := ns.CbsIbs('2027-01-01');
+  WriteLn(LResultado);
+end;
+
+procedure TesteCbsIbsMercadorias(ns: TNsCalculadoraRTC);
+var
+  LConteudoJson, LResultado: string;
+begin
+  WriteLn('--- [ TesteCbsIbsMercadorias ] ---');
+  LConteudoJson :=
+    '{' +
+    '  "valorFornecimento": 105,' +
+    '  "ajusteValorOperacao": 5,' +
+    '  "juros": 5,' +
+    '  "multas": 5,' +
+    '  "acrescimos": 5,' +
+    '  "encargos": 5,' +
+    '  "descontosCondicionais": 5,' +
+    '  "fretePorDentro": 5,' +
+    '  "outrosTributos": 5,' +
+    '  "impostoSeletivo": 5,' +
+    '  "demaisImportancias": 5,' +
+    '  "icms": 5,' +
+    '  "iss": 5,' +
+    '  "pis": 5,' +
+    '  "cofins": 5' +
+    '}';
+  LResultado := ns.CbsIbsMercadorias(LConteudoJson);
+  WriteLn(LResultado);
+end;
+
+procedure TesteClassificacoesTributarias(ns: TNsCalculadoraRTC);
+var
+  LResultado: string;
+begin
+  WriteLn('--- [ TesteClassificacoesTributarias ] ---');
+  LResultado := ns.ClassificacoesTributarias('1', '2026-01-01');
+  WriteLn(LResultado);
+end;
+
+procedure TesteCsCbsIbs(ns: TNsCalculadoraRTC);
+var
+  LResultado: string;
+begin
+  WriteLn('--- [ TesteCsCbsIbs ] ---');
+  LResultado := ns.CsCbsIbs('2027-01-01');
+  WriteLn(LResultado);
+end;
+
+procedure TesteCsImpostoSeletivo(ns: TNsCalculadoraRTC);
+var
+  LResultado: string;
+begin
+  WriteLn('--- [ TesteCsImpostoSeletivo ] ---');
+  LResultado := ns.CsImpostoSeletivo('2027-01-01');
+  WriteLn(LResultado);
+end;
+
+procedure TesteFundamentosLegais(ns: TNsCalculadoraRTC);
+var
+  LResultado: string;
+begin
+  WriteLn('--- [ TesteFundamentosLegais ] ---');
+  LResultado := ns.FundamentacoesLegais('2027-01-01');
+  WriteLn(LResultado);
+end;
+
+procedure TesteGerarXml(ns: TNsCalculadoraRTC);
+var
+  LConteudoJson, LResultado: string;
+begin
+  WriteLn('--- [ TesteGerarXml ] ---');
+  LConteudoJson :=
+    '{' +
+    '  "objetos": [' +
+    '    {' +
+    '      "nObj": 0,' +
+    '      "tribCalc": {' +
+    '        "IS": { "CSTIS": 0, "cClassTribIS": "string", "vBCIS": 0, "pIS": 0, "vIS": 0 },' +
+    '        "IBSCBS": { "CST": 0, "cClassTrib": "string" }' +
+    '      }' +
+    '    }' +
+    '  ],' +
+    '  "total": {' +
+    '    "tribCalc": {' +
+    '      "ISTot": { "vIS": 0 },' +
+    '      "IBSCBSTot": { "vBCIBSCBS": 0 }' +
+    '    }' +
+    '  }' +
+    '}';
+  LResultado := ns.GerarXml(LConteudoJson);
+  WriteLn(LResultado);
+end;
+
+procedure TesteImpostoSeletivo(ns: TNsCalculadoraRTC);
+var
+  LResultado: string;
+begin
+  WriteLn('--- [ TesteImpostoSeletivo ] ---');
+  LResultado := ns.ImpostoSeletivo('2027-01-01');
+  WriteLn(LResultado);
+end;
+
+procedure TesteIsMercadorias(ns: TNsCalculadoraRTC);
+var
+  LConteudoJson, LResultado: string;
+begin
+  WriteLn('--- [ TesteIsMercadorias ] ---');
+  LConteudoJson :=
+    '{' +
+    '  "valorIntegralCobrado": 105,' +
+    '  "ajusteValorOperacao": 5,' +
+    '  "juros": 5,' +
+    '  "multas": 5,' +
+    '  "acrescimos": 5,' +
+    '  "encargos": 5,' +
+    '  "descontosCondicionais": 5,' +
+    '  "fretePorDentro": 5,' +
+    '  "outrosTributos": 5,' +
+    '  "demaisImportancias": 5,' +
+    '  "icms": 5,' +
+    '  "iss": 5,' +
+    '  "pis": 5,' +
+    '  "cofins": 5,' +
+    '  "bonificacao": 5,' +
+    '  "devolucaoVendas": 5' +
+    '}';
+  LResultado := ns.IsMercadorias(LConteudoJson);
+  WriteLn(LResultado);
+end;
+
+procedure TesteMunicipios(ns: TNsCalculadoraRTC);
+var
+  LResultado: string;
+begin
+  WriteLn('--- [ TesteMunicipios ] ---');
+  LResultado := ns.MunicipiosPorUf('RS');
+  WriteLn(LResultado);
+end;
+
+procedure TesteNbs(ns: TNsCalculadoraRTC);
+var
+  LResultado: string;
+begin
+  WriteLn('--- [ TesteNbs ] ---');
+  LResultado := ns.Nbs('114052200', '2027-01-01');
+  WriteLn(LResultado);
+end;
+
+procedure TesteNcm(ns: TNsCalculadoraRTC);
+var
+  LResultado: string;
+begin
+  WriteLn('--- [ TesteNcm ] ---');
+  LResultado := ns.Ncm('24021000', '2027-01-01');
+  WriteLn(LResultado);
+end;
+
+procedure TestePedagio(ns: TNsCalculadoraRTC);
+var
+  LConteudoJson, LResultado: string;
+begin
+  WriteLn('--- [ TestePedagio ] ---');
+  LConteudoJson :=
+    '{' +
+    '  "dataHoraEmissao": "2027-01-01T09:50:05-03:00",' +
+    '  "codigoMunicipioOrigem": 4314902,' +
+    '  "ufMunicipioOrigem": "RS",' +
+    '  "cst": "000",' +
+    '  "baseCalculo": 200,' +
+    '  "cClassTrib": "000002",' +
+    '  "trechos": [' +
+    '    {' +
+    '      "numero": 1,' +
+    '      "municipio": 4314902,' +
+    '      "uf": "RS",' +
+    '      "extensao": 10' +
+    '    }' +
+    '  ]' +
+    '}';
+  LResultado := ns.Pedagio(LConteudoJson);
+  WriteLn(LResultado);
+end;
+
+procedure TesteRegimeGeral(ns: TNsCalculadoraRTC);
+var
+  LConteudoJson, LResultado: string;
+begin
+  WriteLn('--- [ TesteRegimeGeral ] ---');
+  LConteudoJson :=
+    '{' +
+    '  "id": "6194602ea71cbf9431c236de4409d920",' +
+    '  "versao": "0.0.1",' +
+    '  "dataHoraEmissao": "2026-01-01T09:50:05-03:00",' +
+    '  "municipio": 4314902,' +
+    '  "uf": "RS",' +
+    '  "itens": [' +
+    '    {' +
+    '      "numero": 1,' +
+    '      "ncm": "24021000",' +
+    '      "cst": "000",' +
+    '      "baseCalculo": 200,' +
+    '      "quantidade": 1,' +
+    '      "unidade": "LT",' +
+    '      "impostoSeletivo": {' +
+    '        "cst": "000",' +
+    '        "baseCalculo": 200,' +
+    '        "quantidade": 1,' +
+    '        "unidade": "LT",' +
+    '        "impostoInformado": 12,' +
+    '        "cClassTrib": "000000"' +
+    '      },' +
+    '      "tributacaoRegular": {' +
+    '        "cst": "000",' +
+    '        "cClassTrib": "000000"' +
+    '      },' +
+    '      "cClassTrib": "000001"' +
+    '    }' +
+    '  ]' +
+    '}';
+  LResultado := ns.RegimeGeral(LConteudoJson);
+  WriteLn(LResultado);
+end;
+
+procedure TesteUfs(ns: TNsCalculadoraRTC);
+var
+  LResultado: string;
+begin
+  WriteLn('--- [ TesteUfs ] ---');
+  LResultado := ns.Ufs;
+  WriteLn(LResultado);
+end;
+
+procedure TesteVersao(ns: TNsCalculadoraRTC);
+var
+  LResultado: string;
+begin
+  WriteLn('--- [ TesteVersao ] ---');
+  LResultado := ns.Versao;
+  WriteLn(LResultado);
+end;
+
+procedure TesteValidarXml(ns: TNsCalculadoraRTC);
+var
+  LConteudoXml, LResultado: string;
+begin
+  WriteLn('--- [ TesteValidarXml ] ---');
+  LConteudoXml :=
+    '<infNFe>' +
+    '  <det nItem="1">' +
+    '    <imposto>' +
+    '      <IBSCBS>' +
+    '        <CST>000</CST>' +
+    '        <cClassTrib>000001</cClassTrib>' +
+    '        <gIBSCBS>' +
+    '          <vBC>200.00</vBC>' +
+    '          <gIBSUF>' +
+    '            <pIBSUF>0.10</pIBSUF>' +
+    '            <vIBSUF>0.20</vIBSUF>' +
+    '          </gIBSUF>' +
+    '          <gIBSMun>' +
+    '            <pIBSMun>0.00</pIBSMun>' +
+    '            <vIBSMun>0.00</vIBSMun>' +
+    '          </gIBSMun>' +
+    '          <gCBS>' +
+    '            <pCBS>0.90</pCBS>' +
+    '            <vCBS>1.80</vCBS>' +
+    '          </gCBS>' +
+    '        </gIBSCBS>' +
+    '      </IBSCBS>' +
+    '    </imposto>' +
+    '  </det>' +
+    '  <total>' +
+    '    <IBSCBSTot>' +
+    '      <vBCIBSCBS>200.00</vBCIBSCBS>' +
+    '      <gIBS>' +
+    '        <gIBSUF>' +
+    '          <vDif>0.00</vDif>' +
+    '          <vDevTrib>0.00</vDevTrib>' +
+    '          <vIBSUF>0.20</vIBSUF>' +
+    '        </gIBSUF>' +
+    '        <gIBSMun>' +
+    '          <vDif>0.00</vDif>' +
+    '          <vDevTrib>0.00</vDevTrib>' +
+    '          <vIBSMun>0.00</vIBSMun>' +
+    '        </gIBSMun>' +
+    '        <vIBS>0.20</vIBS>' +
+    '        <vCredPres>0.00</vCredPres>' +
+    '        <vCredPresCondSus>0.00</vCredPresCondSus>' +
+    '      </gIBS>' +
+    '      <gCBS>' +
+    '        <vDif>0.00</vDif>' +
+    '        <vDevTrib>0.00</vDevTrib>' +
+    '        <vCBS>1.80</vCBS>' +
+    '        <vCredPres>0.00</vCredPres>' +
+    '        <vCredPresCondSus>0.00</vCredPresCondSus>' +
+    '      </gCBS>' +
+    '    </IBSCBSTot>' +
+    '  </total>' +
+    '</infNFe>';
+  LResultado := ns.ValidarXml(LConteudoXml);
+  WriteLn(LResultado);
+end;
+
+// --- Ponto de Entrada Principal (Main) ---
+
+var
+  ns: TNsCalculadoraRTC; // Objeto principal da calculadora
+
+begin
+  ns := nil;
+  try
+    ns := TNsCalculadoraRTC.Create;
+    WriteLn('Iniciando testes...');
+
+    // Descomente os testes que desejar executar:
+    //TesteAliquotaMunicipio(ns);
+    //TesteAliquotaUf(ns);
+    //TesteAliquotaUniao(ns);
+    //TesteCbsIbs(ns);
+    //TesteCbsIbsMercadorias(ns);
+    //TesteClassificacoesTributarias(ns);
+    //TesteCsCbsIbs(ns);
+    //TesteCsImpostoSeletivo(ns);
+    //TesteFundamentosLegais(ns);
+    //TesteGerarXml(ns);
+    //TesteImpostoSeletivo(ns);
+    //TesteIsMercadorias(ns);
+    //TesteMunicipios(ns);
+    //TesteNbs(ns);
+    //TesteNcm(ns);
+    //TestePedagio(ns);
+    //TesteRegimeGeral(ns);
+    //TesteUfs(ns);
+    //TesteVersao(ns);
+    TesteValidarXml(ns); // <-- Único teste ativo
+
+    WriteLn('Testes finalizados. Pressione Enter para sair.');
+    ReadLn; // Pausa o console
+
+  except
+    on E: Exception do
+    begin
+      WriteLn(E.ClassName, ': ', E.Message);
+      ReadLn; // Pausa em caso de erro
+    end;
+  finally
+    ns.Free;
+  end;
+end.

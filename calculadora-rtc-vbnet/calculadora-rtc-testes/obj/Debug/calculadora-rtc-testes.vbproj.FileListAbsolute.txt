@@ -1,0 +1,16 @@
+D:\calculadora-rtc-vbnet\calculadora-rtc-testes\bin\Debug\calculadora-rtc-testes.exe.config
+D:\calculadora-rtc-vbnet\calculadora-rtc-testes\bin\Debug\calculadora-rtc-testes.exe
+D:\calculadora-rtc-vbnet\calculadora-rtc-testes\bin\Debug\calculadora-rtc-testes.pdb
+D:\calculadora-rtc-vbnet\calculadora-rtc-testes\bin\Debug\calculadora-rtc-testes.xml
+D:\calculadora-rtc-vbnet\calculadora-rtc-testes\bin\Debug\calculadora-rtc-vbnet.dll
+D:\calculadora-rtc-vbnet\calculadora-rtc-testes\bin\Debug\Newtonsoft.Json.dll
+D:\calculadora-rtc-vbnet\calculadora-rtc-testes\bin\Debug\calculadora-rtc-vbnet.pdb
+D:\calculadora-rtc-vbnet\calculadora-rtc-testes\bin\Debug\Newtonsoft.Json.xml
+D:\calculadora-rtc-vbnet\calculadora-rtc-testes\obj\Debug\calculadora-rtc-testes.vbproj.AssemblyReference.cache
+D:\calculadora-rtc-vbnet\calculadora-rtc-testes\obj\Debug\calculadora_rtc_testes.Resources.resources
+D:\calculadora-rtc-vbnet\calculadora-rtc-testes\obj\Debug\calculadora-rtc-testes.vbproj.GenerateResource.cache
+D:\calculadora-rtc-vbnet\calculadora-rtc-testes\obj\Debug\calculadora-rtc-testes.vbproj.CoreCompileInputs.cache
+D:\calculadora-rtc-vbnet\calculadora-rtc-testes\obj\Debug\calculad.2B7206D8.Up2Date
+D:\calculadora-rtc-vbnet\calculadora-rtc-testes\obj\Debug\calculadora-rtc-testes.exe
+D:\calculadora-rtc-vbnet\calculadora-rtc-testes\obj\Debug\calculadora-rtc-testes.xml
+D:\calculadora-rtc-vbnet\calculadora-rtc-testes\obj\Debug\calculadora-rtc-testes.pdb
